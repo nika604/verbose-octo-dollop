@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookVerse 2.0</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-pink-50 text-gray-900">
+
+  <!-- Navbar -->
+  <header class="bg-pink-200 shadow sticky top-0 z-50">
+    <nav class="container mx-auto flex flex-col items-center p-4">
+      <h1 class="text-3xl font-bold text-pink-700 mb-3">📖 BookWorld</h1>
+      <div class="relative w-full max-w-md">
+        <input id="searchInput" type="text" placeholder="Search books..."
+          class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-400">
+        <i class="fa fa-search absolute left-3 top-3 text-gray-400"></i>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-pink-500 to-pink-700 text-white py-16">
+    <div class="container mx-auto text-center">
+      <h2 class="text-4xl font-extrabold mb-4">Discover Your Next Favorite Book</h2>
+      <p class="max-w-2xl mx-auto text-lg opacity-90">
+        Explore new releases, trending reads, and top-rated picks tailored just for you.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sections -->
+  <main class="container mx-auto px-4 py-12 space-y-16">
+    <!-- New Release -->
+    <section>
+      <h3 class="text-2xl font-semibold mb-6">✨ New Releases</h3>
+      <div id="newReleases" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Popular -->
+    <section>
+      <h3 class="text-2xl font-semibold mb-6">🔥 Popular</h3>
+      <div id="popularBooks" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Top Rated -->
+    <section>
+      <h3 class="text-2xl font-semibold mb-6">⭐ Top Rated</h3>
+      <div id="topRated" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-pink-200 border-t mt-12">
+    <div class="container mx-auto py-6 text-center text-gray-700">
+      © 2025 BookWorld. Built with ❤️ using Tailwind & JavaScript.
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Simulated async fetch (replace with real API later)
+    async function fetchBooks() {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          resolve({
+            newReleases: [
+              { title: "The Midnight Library", author: "Matt Haig", price: "$12.99", cover: "https://covers.openlibrary.org/b/id/10958309-L.jpg" },
+              { title: "Fourth Wing", author: "Rebecca Yarros", price: "$15.50", cover: "https://covers.openlibrary.org/b/id/12806109-L.jpg" },
+              { title: "Happy Place", author: "Emily Henry", price: "$10.99", cover: "https://covers.openlibrary.org/b/id/14063116-L.jpg" },
+              { title: "Hell Bent", author: "Leigh Bardugo", price: "$14.20", cover: "https://covers.openlibrary.org/b/id/13725867-L.jpg" }
+            ],
+            popular: [
+              { title: "It Ends With Us", author: "Colleen Hoover", price: "$11.40", cover: "https://covers.openlibrary.org/b/id/12412829-L.jpg" },
+              { title: "A Court of Thorns and Roses", author: "Sarah J. Maas", price: "$16.00", cover: "https://covers.openlibrary.org/b/id/12970907-L.jpg" },
+              { title: "The Song of Achilles", author: "Madeline Miller", price: "$13.99", cover: "https://covers.openlibrary.org/b/id/12414902-L.jpg" },
+              { title: "Verity", author: "Colleen Hoover", price: "$12.00", cover: "https://covers.openlibrary.org/b/id/12872217-L.jpg" }
+            ],
+            topRated: [
+              { title: "The Book Thief", author: "Markus Zusak", price: "$14.99", cover: "https://covers.openlibrary.org/b/id/240726-L.jpg" },
+              { title: "The Hobbit", author: "J.R.R. Tolkien", price: "$18.50", cover: "https://covers.openlibrary.org/b/id/6979861-L.jpg" },
+              { title: "1984", author: "George Orwell", price: "$9.50", cover: "https://covers.openlibrary.org/b/id/7222246-L.jpg" },
+              { title: "Pride and Prejudice", author: "Jane Austen", price: "$8.99", cover: "https://covers.openlibrary.org/b/id/8091016-L.jpg" }
+            ]
+          });
+        }, 800);
+      });
+    }
+
+    // Render books
+    function renderBooks(sectionId, books) {
+      const container = document.getElementById(sectionId);
+      container.innerHTML = books.map(book => `
+        <div class="bg-white rounded-2xl shadow hover:shadow-lg transition p-4 flex flex-col">
+          <img src="${book.cover}" alt="${book.title}" class="w-full h-60 object-cover rounded-lg mb-4">
+          <h4 class="font-semibold text-lg">${book.title}</h4>
+          <p class="text-sm text-gray-600 mb-1">by ${book.author}</p>
+          <p class="text-pink-600 font-bold mb-3">${book.price}</p>
+          <button class="mt-auto bg-pink-500 text-white py-2 px-4 rounded-lg hover:bg-pink-600 transition">
+            View Detail
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Init
+    async function init() {
+      const data = await fetchBooks();
+      renderBooks("newReleases", data.newReleases);
+      renderBooks("popularBooks", data.popular);
+      renderBooks("topRated", data.topRated);
+    }
+    init();
+
+    // Search filter
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const query = e.target.value.toLowerCase();
+      document.querySelectorAll("main section div > div").forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(query) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
+
